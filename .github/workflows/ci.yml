@@ -14,3 +14,9 @@ jobs:
 
       - name: Vérifier la présence d'un titre h1
         run: grep -q "<h1>" index.html
+
+      - name: Vérifier que la page n'est pas vide
+        run: test -s index.html
+
+      - name: Vérifier que la configuration nginx est valide
+        run: docker run --rm -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx:alpine nginx -t
